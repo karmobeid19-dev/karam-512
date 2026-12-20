@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>portfolio/karam — Personal Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050509;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --cyan: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.38;
+      animation: floatOrb 16s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 450px;
+      height: 450px;
+      background: var(--primary);
+      top: -120px;
+      right: -80px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--secondary);
+      bottom: -100px;
+      left: -80px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: var(--cyan);
+      top: 40%;
+      left: 35%;
+      opacity: 0.2;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, 70px) scale(1.15); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 5, 9, 0.65);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 110px 0 70px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    /* تنسيق الصورة الشخصية في قسم About */
+    .about-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .avatar-box {
+      flex-shrink: 0;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan), var(--secondary));
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d0e17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      overflow: hidden;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* أماكن الصور التوضيحية داخل البطاقات */
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--cyan);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* تنسيق الشارات (Badges) لقسم الأدوات */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .tag:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .about-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">karam</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Hello, I am Karam</h1>
+      <p>Web developer and designer. I create modern, simple, and easy-to-use pages.</p>
+      <a href="#projects" class="btn">Check out my work</a>
+    </section>
+
+    <!-- About Section with Profile Photo -->
+    <section id="about">
+      <h2 class="section-title">A bit about me</h2>
+      <div class="card about-card">
+        <div class="avatar-box">
+          <div class="avatar-inner">
+            <span><img src="c:\Users\Karam\Pictures\OIP (2).webp"></span>
+          </div>
+        </div>
+        <p>I am 14 years old and passionate about technology, creativity, and continuous learning. I enjoy building websites, playing sports, taking care of plants, and practicing Arabic calligraphy and drawing.</p>
+      </div>
+    </section>
+
+    <!-- New Section: Education -->
+    <section id="education">
+      <h2 class="section-title">Education & Learning</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\IMG_20261220_204214_074.jpg"></span>
+          </div>
+          <h3>Badr Al-Din Al-Husni School</h3>
+          <p>Studying both religious and secular subjects to build a strong foundation in knowledge and values.</p>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\FB_IMG_1797789053364.jpg"></span>
+          </div>
+          <h3>Code Gate School</h3>
+          <p>Learning programming languages, web development fundamentals, and how to design interactive web pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title">My Skills & Hobbies</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="C:\Users\Karam\images (1).jpg"</span>
+          </div>
+          <h3>Football ⚽</h3>
+          <p>I am good at playing football and enjoy teamwork and staying active.</p>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\Downloads\images (2).jpg"></span>
+          </div>
+          <h3>Home Gardening 🌱</h3>
+          <p>I love taking care of plants and growing greenery at home.</p>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\Downloads\images (3).jpg"></span>
+          </div>
+          <h3>Drawing & Arabic Writing 🎨</h3>
+          <p>I am skilled in drawing and practicing the art of Arabic calligraphy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- New Section: Tech Stack -->
+    <section id="tools">
+      <h2 class="section-title">What I'm Learning</h2>
+      <div class="tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Arabic Calligraphy</span>
+      </div>
+    </section>
+
+    <!-- New Section: Projects -->
+    <section id="projects">
+      <h2 class="section-title">My Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\Pictures\OIP (4).webp"></span>
+          </div>
+          <h3>Personal Portfolio</h3>
+          <p>This very website! Built using HTML and CSS with a modern aurora background and responsive grid layout.</p>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">
+            <span><img src="c:\Users\Karam\Pictures\OIP (3).webp"></span>
+          </div>
+          <h3>Upcoming Project</h3>
+          <p>A new web project is currently in progress. Stay tuned for updates!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- New Section: Goals -->
+    <section id="goals">
+      <h2 class="section-title">My Future Goals</h2>
+      <div class="card">
+        <p>🚀 Master front-end web development (HTML, CSS, JavaScript).</p>
+        <p>💡 Build useful websites and applications that help people.</p>
+        <p>🎓 Balance my school studies with my passion for coding and art.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Get in touch with me</h2>
+      <div class="card">
+        <p>You can get in touch with me via email
